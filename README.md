@@ -1,28 +1,52 @@
-# Simulador do Algoritmo de Tomasulo
-O intuito desse trabalho é simular o funcionamento do algoritmo de Tomasulo.
+# Tomasulo Algorithm Simulator
 
-Segue abaixo os tipos de instrução suportadas e suas respectivas latências:
-- ADD: 1 ciclos
-- ADDI: 1 ciclos
-- SUB: 1 ciclos
-- SUBI: 1 ciclos
-- BEQ: 2 ciclos
-- MUL: 3 ciclos
-- MULI: 3 ciclos
-- DIV: 3 ciclos
-- DIVI: 3 ciclos
-- LOAD: 5 ciclos
-- STORE: 5 ciclos
+A Java desktop simulator of the **Tomasulo Algorithm** for dynamic instruction scheduling and out-of-order execution, featuring a graphical interface and cycle-by-cycle performance metrics.
 
-Em termos de estrutura o projeto conta com:
-- 16 registradores arquiteturais e 32 registradores físicos
-- 8 slots de buffer de reordenamento
-- 7 estações de reserva (3 para ADD/SUB, 2 para MUL/DIV, 2 LOAD/STORE)
+## Overview
 
-Modo de uso
-- **para compilar**: javac -d bin src/simulador/*.java src/gui/*.java
-- **para executar**: java -cp bin gui.SimuladorMain
+This project models a superscalar-style pipeline with register renaming and speculative/out-of-order execution, eliminating Write-After-Read (WAR) and Write-After-Write (WAW) data hazards while tracking pipeline efficiency through IPC and stall/bubble cycles.
 
-As métricas de desempenho utilizadas são:
-- IPC: Instruções executadas/total de ciclos
-- Ciclos de bolha: ciclos ociosos no pipeline
+## Architecture Specifications
+
+* **Registers:** 16 architectural registers and 32 physical registers
+* **Reorder Buffer (ROB):** 8 slots
+* **Reservation Stations (7 total):**
+  * 3 for `ADD` / `SUB`
+  * 2 for `MUL` / `DIV`
+  * 2 for `LOAD` / `STORE`
+
+## Supported Instructions & Latencies
+
+| Instruction(s) | Execution Latency |
+| :--- | :---: |
+| `ADD`, `ADDI`, `SUB`, `SUBI` | 1 cycle |
+| `BEQ` | 2 cycles |
+| `MUL`, `MULI`, `DIV`, `DIVI` | 3 cycles |
+| `LOAD`, `STORE` | 5 cycles |
+
+## Performance Metrics
+
+* **IPC (Instructions Per Cycle):** Total executed instructions divided by total elapsed cycles.
+* **Bubble Cycles:** Idle cycles caused by structural or data hazards in the pipeline.
+
+## Prerequisites
+
+* **Java Development Kit (JDK) 11+** (uses standard Java libraries only).
+
+## How to Run
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Diogo-P/tomasulo-algorithm-simulator.git](https://github.com/Diogo-P/tomasulo-algorithm-simulator.git)
+   cd tomasulo-algorithm-simulator
+   ```
+
+2. **Compile the source code:**
+   ```bash
+   javac -d bin src/simulador/*.java src/gui/*.java
+   ```
+
+3. **Run the simulator:**
+   ```bash
+   java -cp bin gui.SimuladorMain
+   ```
